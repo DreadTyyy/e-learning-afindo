@@ -1,6 +1,6 @@
 import 'package:elearning_afindo/core/utils/duration_formatters.dart';
 import 'package:elearning_afindo/models/lesson.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LessonsList extends StatelessWidget {
   const LessonsList({

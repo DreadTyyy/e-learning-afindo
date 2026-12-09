@@ -4,25 +4,31 @@ import 'package:elearning_afindo/widgets/skeleton_lessons_list.dart';
 import 'package:elearning_afindo/providers/lesson_provider.dart';
 import 'package:elearning_afindo/widgets/error_view.dart';
 import 'package:elearning_afindo/widgets/lessons_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class LessonPlayerPage extends ConsumerStatefulWidget {
+  final String lessonId;
+  final String courseId;
+  
   const LessonPlayerPage({
     super.key,
     required this.lessonId,
     required this.courseId,
   });
 
-  final String lessonId;
-  final String courseId;
-
   @override
   ConsumerState<LessonPlayerPage> createState() => _LessonPlayerPageState();
 }
 
 class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final courseAsync = ref.watch(courseProvider(widget.courseId));

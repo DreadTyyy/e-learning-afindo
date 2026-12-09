@@ -8,11 +8,11 @@ import 'package:elearning_afindo/providers/lesson_provider.dart';
 import 'package:elearning_afindo/widgets/custom_app_bar.dart';
 import 'package:elearning_afindo/widgets/error_view.dart';
 import 'package:elearning_afindo/widgets/lessons_list.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class CourseDetailPage extends ConsumerStatefulWidget {
+class CourseDetailPage extends ConsumerWidget {
   final String courseId;
 
   const CourseDetailPage({
@@ -21,13 +21,7 @@ class CourseDetailPage extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<CourseDetailPage> createState() => _CourseDetailPageState();
-}
-
-class _CourseDetailPageState extends ConsumerState<CourseDetailPage> {
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, Widget ref) {
     final courseAsync = ref.watch(courseProvider(widget.courseId));
     final lessonsAsync = ref.watch(lessonsProvider(widget.courseId));
 

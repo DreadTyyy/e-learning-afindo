@@ -1,5 +1,5 @@
 import 'package:elearning_afindo/widgets/skeleton.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SkeletonLessonsList extends StatelessWidget {
   const SkeletonLessonsList({super.key});

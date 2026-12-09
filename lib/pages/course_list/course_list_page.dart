@@ -2,20 +2,15 @@ import 'package:elearning_afindo/core/routes/app_routes.dart';
 import 'package:elearning_afindo/pages/course_list/widgets/skeleton_course_list.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
 import 'package:elearning_afindo/widgets/error_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class CourseListPage extends ConsumerStatefulWidget {
+class CourseListPage extends ConsumerWidget {
   const CourseListPage({super.key});
 
   @override
-  ConsumerState<CourseListPage> createState() => _CourseListPageState();
-}
-
-class _CourseListPageState extends ConsumerState<CourseListPage> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final coursesAsync = ref.watch(coursesProvider);
 
     return Scaffold(
