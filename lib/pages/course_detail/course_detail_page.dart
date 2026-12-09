@@ -21,9 +21,9 @@ class CourseDetailPage extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, Widget ref) {
-    final courseAsync = ref.watch(courseProvider(widget.courseId));
-    final lessonsAsync = ref.watch(lessonsProvider(widget.courseId));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final courseAsync = ref.watch(courseProvider(courseId));
+    final lessonsAsync = ref.watch(lessonsProvider(courseId));
 
     if (courseAsync.hasError && lessonsAsync.hasError) {
       return Scaffold(
@@ -153,7 +153,7 @@ class CourseDetailPage extends ConsumerWidget {
                     GoRouter.of(context).pushNamed(
                       AppRoutes.lessonPlayer, 
                       pathParameters: {
-                        'courseId': widget.courseId,
+                        'courseId': courseId,
                         'lessonId': lessonId
                       },
                     );
