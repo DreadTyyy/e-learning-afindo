@@ -1,4 +1,5 @@
 import 'package:elearning_afindo/core/routes/app_routes.dart';
+import 'package:elearning_afindo/data/api/api_client.dart';
 import 'package:elearning_afindo/pages/course_detail/widgets/skeleton_course_card.dart';
 import 'package:elearning_afindo/widgets/skeleton_lessons_list.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
@@ -58,11 +59,12 @@ class CourseDetailPage extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: courseAsync.when(
                       loading: () => [SkeletonCourseCard()],
-                      error: (error, stackTrace) => [Padding(
+                      error: (error, _) => [Padding(
                         padding: const EdgeInsets.symmetric(vertical: 16.0),
                         child: ErrorView(
                           title: 'Gagal memuat informasi kursus',
-                          description: 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
+                          description: error is ApiException ?
+                            error.message : 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
                           onPressed: () {
                             ref.invalidate(coursesProvider);
                           }
@@ -134,11 +136,12 @@ class CourseDetailPage extends ConsumerWidget {
         
             lessonsAsync.when(
               loading: () => SkeletonLessonsList(),
-              error: (error, stackTrace) => Padding(
+              error: (error, _) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
                 child: ErrorView(
                   title: 'Gagal memuat dafta materi',
-                  description: 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
+                  description: error is ApiException ? 
+                    error.message : 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
                   onPressed: () {
                     ref.invalidate(lessonsProvider);
                   }

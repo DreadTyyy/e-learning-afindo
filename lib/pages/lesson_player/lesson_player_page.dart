@@ -1,4 +1,5 @@
 import 'package:elearning_afindo/core/routes/app_routes.dart';
+import 'package:elearning_afindo/data/api/api_client.dart';
 import 'package:elearning_afindo/pages/lesson_player/widgets/video_player_view.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
 import 'package:elearning_afindo/widgets/skeleton_lessons_list.dart';
@@ -40,7 +41,8 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage> {
         child: playerData.when(
           loading: () => SkeletonLessonsList(),
           error: (error, _) => ErrorView(
-            title: 'Gagal memuat materi', 
+            title: error is ApiException ? 
+              error.message : 'Gagal memuat materi', 
             onPressed: () {
               ref.invalidate(lessonsProvider);
             }

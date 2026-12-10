@@ -1,3 +1,4 @@
+import 'package:elearning_afindo/data/api/api_client.dart';
 import 'package:elearning_afindo/pages/course_list/widgets/course_card.dart';
 import 'package:elearning_afindo/pages/course_list/widgets/skeleton_course_list.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
@@ -46,8 +47,9 @@ class CourseListPage extends ConsumerWidget {
                   padding: const EdgeInsets.only(top: 64.0),
                   child: Center(
                     child: ErrorView(
-                      title: 'Koneksi Terputus',
-                      description: 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
+                      title: 'Gagal memuat kelas',
+                      description: error is ApiException ?
+                        error.message : 'Periksa koneksi internetmu, lalu ketuk Coba lagi.',
                       onPressed: () {
                         ref.invalidate(coursesProvider);
                       }
