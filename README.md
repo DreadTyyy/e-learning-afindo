@@ -139,9 +139,6 @@ Android: izin internet sudah ditambahkan pada
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 ```
- 
-Seluruh URL mock memakai HTTPS. Jika memakai alamat HTTP, aktifkan konfigurasi cleartext
-traffic di Android dan App Transport Security di iOS.
 
 ---
 ---
@@ -190,6 +187,7 @@ Detail mengenai API: endpoint, response, dan bentuk data dapat diakses langsung 
 - Data yang diambil langsung berupa JSON statis.
 - Tidak ada pagination, pencarian, atau filter course.
 - Belum ada opsi download/pemutaran video offline.
+- Tombol back di video player belum disembunyikan saat play mode.
 - Posisi terakhir tontonan hanya dijalankan saat "Coba lagi", tidak disimpan
   saat aplikasi ditutup.
 - Belum ada fitur putar otomatis ke materi berikutnya setelah video selesai.
