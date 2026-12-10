@@ -15,9 +15,21 @@ final GoRouter appRouter = GoRouter(
     GoRoute(name: AppRoutes.courseDetail, path: '/detail/:courseId', builder: (context, state) => CourseDetailPage(
       courseId: state.pathParameters['courseId']!
     )),
-    GoRoute(name: AppRoutes.lessonPlayer, path: '/courses/:courseId/lessons/:lessonId', builder: (context, state) => LessonPlayerPage(
-      lessonId: state.pathParameters['lessonId']!,
-      courseId: state.pathParameters['courseId']!
-    )),
+    GoRoute(
+      name: AppRoutes.lessonPlayer, 
+      path: '/courses/:courseId/lessons/:lessonId', 
+      pageBuilder: (context, state) {
+        final courseId = state.pathParameters['courseId']!;
+        final lessonId = state.pathParameters['lessonId']!;
+
+        return NoTransitionPage(
+          key: state.pageKey,
+          child: LessonPlayerPage(
+            courseId: courseId,
+            lessonId: lessonId,
+          ),
+        );
+      },
+    ),
   ]
 );

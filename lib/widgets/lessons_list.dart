@@ -40,6 +40,8 @@ class LessonsList extends StatelessWidget {
         final lesson = lessons[index];
     
         return InkWell(
+          splashColor: Colors.grey.withValues(alpha: 0.1),
+          highlightColor: Colors.grey.withValues(alpha: 0.05),
           onTap: () {
             if (activeLesson?.id != lesson.id) {
               onTileTap(lesson.id);

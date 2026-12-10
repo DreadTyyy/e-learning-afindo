@@ -30,7 +30,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: canGoBack ? IconButton(
         icon: Icon(Icons.arrow_back, color: Colors.black),
         onPressed: () {
-          GoRouter.of(context).pop();
+          context.pop();
         },
       ) : null,
     );

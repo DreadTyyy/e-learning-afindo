@@ -1,4 +1,5 @@
 import 'package:elearning_afindo/core/routes/app_routes.dart';
+import 'package:elearning_afindo/pages/lesson_player/widgets/video_player_view.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
 import 'package:elearning_afindo/widgets/skeleton_lessons_list.dart';
 import 'package:elearning_afindo/providers/lesson_provider.dart';
@@ -23,11 +24,6 @@ class LessonPlayerPage extends ConsumerStatefulWidget {
 }
 
 class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
 
   @override
   Widget build(BuildContext context) {
@@ -68,10 +64,11 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 240,
-                  width: double.infinity,
-                  color: Colors.red
+                AspectRatio(
+                  aspectRatio: 16/9,
+                  child: VideoPlayerView(
+                    videoUrl: data.active.videoUrl,
+                  ),
                 ),
                 Expanded(
                   child: SingleChildScrollView(

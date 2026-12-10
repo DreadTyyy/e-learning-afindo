@@ -1,5 +1,3 @@
-// TODO: mengubah icon plyer
-
 import 'package:elearning_afindo/core/routes/app_routes.dart';
 import 'package:elearning_afindo/pages/course_detail/widgets/skeleton_course_card.dart';
 import 'package:elearning_afindo/widgets/skeleton_lessons_list.dart';

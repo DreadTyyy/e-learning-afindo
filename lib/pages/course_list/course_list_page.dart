@@ -1,10 +1,9 @@
-import 'package:elearning_afindo/core/routes/app_routes.dart';
+import 'package:elearning_afindo/pages/course_list/widgets/course_card.dart';
 import 'package:elearning_afindo/pages/course_list/widgets/skeleton_course_list.dart';
 import 'package:elearning_afindo/providers/course_provider.dart';
 import 'package:elearning_afindo/widgets/error_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 class CourseListPage extends ConsumerWidget {
   const CourseListPage({super.key});
@@ -23,7 +22,6 @@ class CourseListPage extends ConsumerWidget {
           )
         ),
         backgroundColor: Colors.white,
-        automaticallyImplyLeading: false,
         surfaceTintColor: Colors.transparent,
       ),
       backgroundColor: Colors.white,
@@ -92,79 +90,7 @@ class CourseListPage extends ConsumerWidget {
                     itemBuilder: (context, index) {
                       final course = courses[index];
                     
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 16.0),
-                        child: GestureDetector(
-                          onTap: () {
-                            GoRouter.of(context).pushNamed(AppRoutes.courseDetail, pathParameters: {'courseId': course.id});
-                          },
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8.0),
-                                child: Stack(
-                                  children: [
-                                    // TODO: Create default cover image for course if thumbnailUrl is null
-                                    Image.network(
-                                      course.thumbnailUrl ?? '',
-                                      width: double.infinity,
-                                      height: 140,
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.center,
-                                      semanticLabel: 'Cover Kursus',
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return Container(
-                                          color: Color(0xFFDDDDDD),
-                                          width: double.infinity,
-                                          height: 140,
-                                          child: Center(child: Icon(Icons.broken_image, size: 48, color: Colors.grey))
-                                        );
-                                      }
-                                    ),
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-                                        decoration: BoxDecoration(
-                                          color: Colors.black.withValues(alpha: 0.6),
-                                          borderRadius: BorderRadius.only(topLeft: Radius.circular(8.0))
-                                        ),
-                                        child: Text(
-                                          '${course.totalLessons} Materi',
-                                          style: TextStyle(
-                                            fontSize: 12.0,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.white
-                                          )
-                                        )
-                                      )
-                                    )
-                                  ],
-                                ),
-                              ),
-                          
-                              SizedBox(height: 8.0),
-                              Text(
-                                course.title,
-                                style: TextStyle(
-                                  fontSize: 16.0,
-                                  fontWeight: FontWeight.w600
-                                )
-                              ),
-                              Text(
-                                course.instructor,
-                                style: TextStyle(
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black.withValues(alpha: 0.6)
-                                )
-                              ),
-                            ]
-                          ),
-                        ),
-                      );
+                      return CourseCard(course: course);
                     }, 
                   );
                 }
